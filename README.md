@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/akaka63/branching-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/akaka63/branching-guide/actions/workflows/ci.yml)
 
+**デモ：** https://akaka63.github.io/branching-guide/
+
 分岐のある手順書（トラブルシューティングなど）を作り、どの選択肢からも先へ進めるかを確認するためのアプリです。
 インストール・ログイン不要で、PC・スマートフォンのブラウザで動きます。
 
