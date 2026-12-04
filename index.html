@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手順書の分岐シミュレーター</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="app-header"><h1>手順書の分岐シミュレーター</h1></header>
+<main>
+  <div class="tabs">
+    <button id="tabEdit" class="active">編集</button>
+    <button id="tabTrial">試行モード</button>
+    <button id="tabCheck">行き止まりチェック <span id="issueBadge" class="badge"></span></button>
+  </div>
+
+  <!-- 編集 -->
+  <section id="viewEdit" class="layout">
+    <div class="card">
+      <h2>ステップ一覧</h2>
+      <div id="nodeList"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="addQ" class="small">＋ 質問</button>
+        <button id="addEnd" class="small">＋ 終了の案内</button>
+      </div>
+    </div>
+    <div class="card" id="editor"></div>
+  </section>
+
+  <!-- 試行 -->
+  <section id="viewTrial" class="grid-side" hidden>
+    <div class="card" id="trialMain"></div>
+    <div class="card">
+      <div class="row between" style="margin-bottom:8px"><h2 style="margin:0">選んだ経路</h2><button id="restart" class="small">最初から</button></div>
+      <ol class="path" id="trialPath"></ol>
+    </div>
+  </section>
+
+  <!-- チェック -->
+  <section id="viewCheck" hidden>
+    <div class="card"><h2>問題点</h2><div id="issues"></div></div>
+    <div class="card"><h2>すべての経路</h2><p class="muted small">開始から終了・行き止まりまでの経路を列挙します（同じステップに戻るループは打ち切り）。</p><div id="routes"></div></div>
+  </section>
+</main>
+<p class="memory-note">手順書はこのタブのメモリにだけ保持され、再読み込みすると消えます。</p>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
