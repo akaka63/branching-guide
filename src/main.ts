@@ -248,15 +248,18 @@ function renderCheck(): void {
     : '<p class="notice ok">問題は見つかりませんでした。すべての選択肢から次へ進めます。</p>';
 
   const LIMIT = 200;
-  const routes = enumerateRoutes(nodes, startId, LIMIT);
+  const allRoutes = enumerateRoutes(nodes, startId, LIMIT);
+  const problemsOnly = $<HTMLInputElement>('problemRoutes').checked;
+  const routes = problemsOnly ? allRoutes.filter(route => !route.end) : allRoutes;
   $('routes').innerHTML = routes.length ? routes.map(r => `<div class="route">
     ${r.steps.map(s => `${esc(nodeLabel(s.node))}${s.label != null ? ` <span class="muted">［${esc(s.label || '無題')}］</span>` : ''}`).join(' → ')}
     → ${r.end ? `<span class="badge ok">終了：${esc(nodeLabel(r.end))}</span>`
       : r.loop ? `<span class="badge warn">「${esc(nodeLabel(r.loop))}」に戻る</span>`
       : `<span class="badge ng">行き止まり（${r.dead}）</span>`}
-  </div>`).join('') + (routes.length >= LIMIT ? `<p class="muted small">${LIMIT}件で打ち切りました。</p>` : '')
-    : '<p class="muted">経路がありません。</p>';
+  </div>`).join('') + (allRoutes.length >= LIMIT ? `<p class="muted small">${LIMIT}件で打ち切りました。</p>` : '')
+    : '<p class="muted">' + (problemsOnly ? '表示対象の問題経路はありません。' : '経路がありません。') + '</p>';
 }
+$('problemRoutes').addEventListener('change', renderCheck);
 $('issues').addEventListener('click', e => {
   const id = (e.target as HTMLElement).dataset.goto;
   if (id) { selectedId = Number(id); show('Edit'); renderEdit(); }

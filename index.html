@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<header class="app-header"><h1>手順書の分岐シミュレーター</h1></header>
+<header class="app-header"><div><h1>手順書の分岐シミュレーター</h1><p>手順を編集し、選択肢をたどって、行き止まりを確認します。</p></div><a href="https://github.com/akaka63/branching-guide">GitHub</a></header>
 <main>
   <div class="tabs">
     <button id="tabEdit" class="active">編集</button>
@@ -42,7 +42,7 @@
   <!-- チェック -->
   <section id="viewCheck" hidden>
     <div class="card"><h2>問題点</h2><div id="issues"></div></div>
-    <div class="card"><h2>すべての経路</h2><p class="muted small">開始から終了・行き止まりまでの経路を列挙します（同じステップに戻るループは打ち切り）。</p><div id="routes"></div></div>
+    <div class="card"><h2>すべての経路</h2><p class="muted small">開始から終了・行き止まりまでの経路を列挙します（同じステップに戻るループは打ち切り）。</p><label><input type="checkbox" id="problemRoutes"> 終了まで進めない経路だけ</label><div id="routes"></div></div>
   </section>
 </main>
 <p class="memory-note">手順書はこのタブのメモリにだけ保持され、再読み込みすると消えます。</p>
